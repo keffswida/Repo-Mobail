@@ -106,6 +106,7 @@
             android:name=".switchLayout.SwitchLayoutActivity2"
             android:exported="false"
             android:windowSoftInputMode="adjustResize">
+
             <!--
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -118,6 +119,7 @@
             android:name=".splashScreen.splashScreen"
             android:exported="false"
             android:windowSoftInputMode="adjustResize">
+
             <!--
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -126,7 +128,6 @@
             </intent-filter>
             -->
         </activity>
-
         <activity
             android:name=".notification.NotificationActivity"
             android:exported="false"
@@ -140,12 +141,22 @@
             </intent-filter>
             -->
         </activity>
-
         <activity
             android:name=".fragment.FragmentActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+            <!--
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            -->
+        </activity>
+        <activity
+            android:name=".dailyreminder.dailyReminder"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

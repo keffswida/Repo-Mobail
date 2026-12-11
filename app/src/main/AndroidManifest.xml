@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -52,16 +54,13 @@
         </activity>
         <activity
             android:name=".formLogin.LoginActivity"
-            android:exported="false"
+            android:exported="true"
             android:windowSoftInputMode="adjustResize">
-
-            <!--
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            -->
         </activity>
         <activity
             android:name=".formRegis.RegisterActivity"
@@ -145,6 +144,7 @@
             android:name=".fragment.FragmentActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+
             <!--
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -157,12 +157,19 @@
             android:name=".dailyreminder.dailyReminder"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+
+            <!--
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            -->
         </activity>
+        <activity
+            android:name=".listView.listViewActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

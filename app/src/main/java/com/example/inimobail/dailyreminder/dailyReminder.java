@@ -8,9 +8,13 @@ import android.os.Build;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -26,6 +30,7 @@ public class dailyReminder extends AppCompatActivity {
     // notif
     private static final String CHANNEL_ID = "daily_reminder_channel";
     private static final int REQUEST_CODE = 100;
+    private static final int NOTIFICATION_ID = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +50,10 @@ public class dailyReminder extends AppCompatActivity {
         createNotificationChannel();
 
         checkNotificationPermission();
+
+        btnSend.setOnClickListener(v -> {
+            sendNotification();
+        });
     }
 
     private void createNotificationChannel() {
@@ -63,12 +72,62 @@ public class dailyReminder extends AppCompatActivity {
         if (Build.VERSION.SDK_INT >= 33) {
             if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(
-                        this, new String[] {
+                        this, new String[]{
                                 Manifest.permission.POST_NOTIFICATIONS
                         },
                         REQUEST_CODE
                 );
             }
         }
+    }
+
+    private void sendNotification() {
+
+        String title = etTitle.getText().toString().trim();
+        String message = etMessage.getText().toString().trim();
+
+        if (title.isEmpty() || message.isEmpty()) {
+            Toast.makeText(
+                    this,
+                    "Isien judul n pesan e cak!",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                checkNotificationPermission();
+
+                Toast.makeText(this, "Berikan izin notifikasi terlebih dahulu!", Toast.LENGTH_SHORT).show();
+
+                return;
+            }
+        }
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle(title)
+                .setContentText(message)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(message))
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setAutoCancel(true);
+
+        NotificationManagerCompat notificationManager = NotificationManagerCompat.from(this);
+
+        notificationManager.notify(
+                NOTIFICATION_ID,
+                builder.build()
+        );
+
+        Toast.makeText(
+                this,
+                "Notifikasi berhasil dikirim!",
+                Toast.LENGTH_SHORT
+        ).show();
+
+        etTitle.setText("");
+        etMessage.setText("");
     }
 }

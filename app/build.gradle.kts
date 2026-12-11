@@ -32,6 +32,8 @@ android {
 }
 
 dependencies {
+    implementation("com.composables:icons-bootstrap-fill-android:2.2.1")
+    implementation("com.composables:icons-bootstrap-outline-android:2.2.1")
     implementation("androidx.core:core:1.15.0")
     implementation("com.google.android.material:material:1.12.0")
     implementation(libs.activity.ktx)
